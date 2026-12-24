@@ -1,0 +1,348 @@
+                                                   The Jenner System             15:39 Thursday, December 24, 2026     1
+
+                                     Obs    Primary_Type           COUNT    PERCENT
+
+                                      1     MOTOR VEHICLE THEFT      15        15
+                                      2     NARCOTICS                14        14
+                                      3     ASSAULT                  12        12
+                                      4     THEFT                    11        11
+                                      5     BATTERY                  10        10
+                                      6     BURGLARY                  8         8
+                                      7     ROBBERY                   8         8
+                                      8     DECEPTIVE PRACTICE        6         6
+                                      9     CRIMINAL DAMAGE           5         5
+
+                                     The Most Reported Crimes in Chicago by Arrest                                     2
+                                                                                 15:39 Thursday, December 24, 2026
+
+                                                   The FREQ Procedure
+
+                                            Table of Primary_Type by Arrest
+
+                                     Primary_Type        Arrest
+
+                                     Frequency          |
+                                     Expected           |
+                                     Deviation          |
+                                     Row Pct            |
+                                     Col Pct            |FALSE   |TRUE    |  Total
+                                     -------------------+--------+--------+
+                                     MOTOR VEHICLE THEFT|      8 |      7 |     15
+                                                        | 9.2697 | 5.7303 |
+                                                        |  -1.27 | 1.2697 |
+                                                        |  53.33 |  46.67 |
+                                                        |  14.55 |  20.59 |
+                                     -------------------+--------+--------+
+                                     NARCOTICS          |      8 |      6 |     14
+                                                        | 8.6517 | 5.3483 |
+                                                        | -0.652 | 0.6517 |
+                                                        |  57.14 |  42.86 |
+                                                        |  14.55 |  17.65 |
+                                     -------------------+--------+--------+
+                                     ASSAULT            |      6 |      6 |     12
+                                                        | 7.4157 | 4.5843 |
+                                                        | -1.416 | 1.4157 |
+                                                        |  50.00 |  50.00 |
+                                                        |  10.91 |  17.65 |
+                                     -------------------+--------+--------+
+                                     THEFT              |      8 |      3 |     11
+                                                        | 6.7978 | 4.2022 |
+                                                        | 1.2022 | -1.202 |
+                                                        |  72.73 |  27.27 |
+                                                        |  14.55 |   8.82 |
+                                     -------------------+--------+--------+
+                                     BATTERY            |      5 |      5 |     10
+                                                        | 6.1798 | 3.8202 |
+                                                        |  -1.18 | 1.1798 |
+                                                        |  50.00 |  50.00 |
+                                                        |   9.09 |  14.71 |
+                                     -------------------+--------+--------+
+                                     BURGLARY           |      8 |      0 |      8
+                                                        | 4.9438 | 3.0562 |
+                                                        | 3.0562 | -3.056 |
+                                                        | 100.00 |   0.00 |
+                                                        |  14.55 |   0.00 |
+                                     -------------------+--------+--------+
+                                     ROBBERY            |      2 |      6 |      8
+                                                        | 4.9438 | 3.0562 |
+                                                        | -2.944 | 2.9438 |
+                                                        |  25.00 |  75.00 |
+                                                        |   3.64 |  17.65 |
+                                     -------------------+--------+--------+
+                                     DECEPTIVE PRACTICE |      5 |      1 |      6
+                                                        | 3.7079 | 2.2921 |
+                                                        | 1.2921 | -1.292 |
+                                                        |  83.33 |  16.67 |
+                                                        |   9.09 |   2.94 |
+                                     -------------------+--------+--------+
+                                     CRIMINAL DAMAGE    |      5 |      0 |      5
+                                                        | 3.0899 | 1.9101 |
+                                                        | 1.9101 |  -1.91 |
+                                                        | 100.00 |   0.00 |
+                                                        |   9.09 |   0.00 |
+                                     -------------------+--------+--------+
+                                     Total                    55       34       89
+
+                                     Statistics for Table of Primary_Type by Arrest
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     8     16.2409    0.0391
+                                 Likelihood Ratio Chi-Square    8     20.7355    0.0079
+                                 Mantel-Haenszel Chi-Square     1      2.3526    0.1251
+                                 Phi Coefficient                       0.4272
+                                 Contingency Coefficient               0.3928
+                                 Cramer's V                            0.4272
+
+                                  WARNING: 61% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 89
+
+                                     The Most Reported Crimes in Chicago by Arrest                                     3
+                                                                                 15:39 Thursday, December 24, 2026
+
+----------------------------------------------------- Weather=cool -----------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                            Table of Primary_Type by Arrest
+
+                                     Primary_Type        Arrest
+
+                                     Frequency          |
+                                     Expected           |
+                                     Deviation          |
+                                     Percent            |
+                                     Row Pct            |FALSE   |TRUE    |  Total
+                                     -------------------+--------+--------+
+                                     MOTOR VEHICLE THEFT|      7 |      3 |     10
+                                                        |    6.6 |    3.4 |
+                                                        |    0.4 |   -0.4 |
+                                                        |  14.00 |   6.00 |  20.00
+                                                        |  70.00 |  30.00 |
+                                     -------------------+--------+--------+
+                                     NARCOTICS          |      6 |      4 |     10
+                                                        |    6.6 |    3.4 |
+                                                        |   -0.6 |    0.6 |
+                                                        |  12.00 |   8.00 |  20.00
+                                                        |  60.00 |  40.00 |
+                                     -------------------+--------+--------+
+                                     ASSAULT            |      3 |      4 |      7
+                                                        |   4.62 |   2.38 |
+                                                        |  -1.62 |   1.62 |
+                                                        |   6.00 |   8.00 |  14.00
+                                                        |  42.86 |  57.14 |
+                                     -------------------+--------+--------+
+                                     BURGLARY           |      6 |      0 |      6
+                                                        |   3.96 |   2.04 |
+                                                        |   2.04 |  -2.04 |
+                                                        |  12.00 |   0.00 |  12.00
+                                                        | 100.00 |   0.00 |
+                                     -------------------+--------+--------+
+                                     THEFT              |      3 |      2 |      5
+                                                        |    3.3 |    1.7 |
+                                                        |   -0.3 |    0.3 |
+                                                        |   6.00 |   4.00 |  10.00
+                                                        |  60.00 |  40.00 |
+                                     -------------------+--------+--------+
+                                     DECEPTIVE PRACTICE |      3 |      1 |      4
+                                                        |   2.64 |   1.36 |
+                                                        |   0.36 |  -0.36 |
+                                                        |   6.00 |   2.00 |   8.00
+                                                        |  75.00 |  25.00 |
+                                     -------------------+--------+--------+
+                                     BATTERY            |      2 |      1 |      3
+                                                        |   1.98 |   1.02 |
+                                                        |   0.02 |  -0.02 |
+                                                        |   4.00 |   2.00 |   6.00
+                                                        |  66.67 |  33.33 |
+                                     -------------------+--------+--------+
+                                     ROBBERY            |      1 |      2 |      3
+                                                        |   1.98 |   1.02 |
+                                                        |  -0.98 |   0.98 |
+                                                        |   2.00 |   4.00 |   6.00
+                                                        |  33.33 |  66.67 |
+                                     -------------------+--------+--------+
+                                     CRIMINAL DAMAGE    |      2 |      0 |      2
+                                                        |   1.32 |   0.68 |
+                                                        |   0.68 |  -0.68 |
+                                                        |   4.00 |   0.00 |   4.00
+                                                        | 100.00 |   0.00 |
+                                     -------------------+--------+--------+
+                                     Total                    33       17       50
+                                                           66.00    34.00   100.00
+
+                                     Statistics for Table of Primary_Type by Arrest
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     8      7.6755    0.4658
+                                 Likelihood Ratio Chi-Square    8      9.9983    0.2651
+                                 Mantel-Haenszel Chi-Square     1      0.0390    0.8435
+                                 Phi Coefficient                       0.3918
+                                 Contingency Coefficient               0.3648
+                                 Cramer's V                            0.3918
+
+                                  WARNING: 89% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 50
+
+                                     The Most Reported Crimes in Chicago by Arrest                                     4
+                                                                                 15:39 Thursday, December 24, 2026
+
+----------------------------------------------------- Weather=warm -----------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                            Table of Primary_Type by Arrest
+
+                                     Primary_Type        Arrest
+
+                                     Frequency          |
+                                     Expected           |
+                                     Deviation          |
+                                     Percent            |
+                                     Row Pct            |FALSE   |TRUE    |  Total
+                                     -------------------+--------+--------+
+                                     BATTERY            |      3 |      4 |      7
+                                                        | 3.9487 | 3.0513 |
+                                                        | -0.949 | 0.9487 |
+                                                        |   7.69 |  10.26 |  17.95
+                                                        |  42.86 |  57.14 |
+                                     -------------------+--------+--------+
+                                     THEFT              |      5 |      1 |      6
+                                                        | 3.3846 | 2.6154 |
+                                                        | 1.6154 | -1.615 |
+                                                        |  12.82 |   2.56 |  15.38
+                                                        |  83.33 |  16.67 |
+                                     -------------------+--------+--------+
+                                     ASSAULT            |      3 |      2 |      5
+                                                        | 2.8205 | 2.1795 |
+                                                        | 0.1795 | -0.179 |
+                                                        |   7.69 |   5.13 |  12.82
+                                                        |  60.00 |  40.00 |
+                                     -------------------+--------+--------+
+                                     MOTOR VEHICLE THEFT|      1 |      4 |      5
+                                                        | 2.8205 | 2.1795 |
+                                                        | -1.821 | 1.8205 |
+                                                        |   2.56 |  10.26 |  12.82
+                                                        |  20.00 |  80.00 |
+                                     -------------------+--------+--------+
+                                     ROBBERY            |      1 |      4 |      5
+                                                        | 2.8205 | 2.1795 |
+                                                        | -1.821 | 1.8205 |
+                                                        |   2.56 |  10.26 |  12.82
+                                                        |  20.00 |  80.00 |
+                                     -------------------+--------+--------+
+                                     NARCOTICS          |      2 |      2 |      4
+                                                        | 2.2564 | 1.7436 |
+                                                        | -0.256 | 0.2564 |
+                                                        |   5.13 |   5.13 |  10.26
+                                                        |  50.00 |  50.00 |
+                                     -------------------+--------+--------+
+                                     CRIMINAL DAMAGE    |      3 |      0 |      3
+                                                        | 1.6923 | 1.3077 |
+                                                        | 1.3077 | -1.308 |
+                                                        |   7.69 |   0.00 |   7.69
+                                                        | 100.00 |   0.00 |
+                                     -------------------+--------+--------+
+                                     BURGLARY           |      2 |      0 |      2
+                                                        | 1.1282 | 0.8718 |
+                                                        | 0.8718 | -0.872 |
+                                                        |   5.13 |   0.00 |   5.13
+                                                        | 100.00 |   0.00 |
+                                     -------------------+--------+--------+
+                                     DECEPTIVE PRACTICE |      2 |      0 |      2
+                                                        | 1.1282 | 0.8718 |
+                                                        | 0.8718 | -0.872 |
+                                                        |   5.13 |   0.00 |   5.13
+                                                        | 100.00 |   0.00 |
+                                     -------------------+--------+--------+
+                                     Total                    22       17       39
+                                                           56.41    43.59   100.00
+
+                                     Statistics for Table of Primary_Type by Arrest
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     8     13.1852    0.1056
+                                 Likelihood Ratio Chi-Square    8     16.1719    0.0400
+                                 Mantel-Haenszel Chi-Square     1      1.4056    0.2358
+                                 Phi Coefficient                       0.5814
+                                 Contingency Coefficient               0.5027
+                                 Cramer's V                            0.5814
+
+                                  WARNING: 100% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 39
+
+                                   The Most Reported Crimes in Chicago by temperature                                  5
+                                                                                 15:39 Thursday, December 24, 2026
+
+                                                   The FREQ Procedure
+
+                                            Table of Primary_Type by Weather
+
+                                     Primary_Type        Weather
+
+                                     Frequency          |
+                                     Expected           |
+                                     Deviation          |
+                                     Row Pct            |cool    |warm    |  Total
+                                     -------------------+--------+--------+
+                                     MOTOR VEHICLE THEFT|      3 |      4 |      7
+                                                        |    3.5 |    3.5 |
+                                                        |   -0.5 |    0.5 |
+                                                        |  42.86 |  57.14 |
+                                     -------------------+--------+--------+
+                                     ASSAULT            |      4 |      2 |      6
+                                                        |      3 |      3 |
+                                                        |      1 |     -1 |
+                                                        |  66.67 |  33.33 |
+                                     -------------------+--------+--------+
+                                     NARCOTICS          |      4 |      2 |      6
+                                                        |      3 |      3 |
+                                                        |      1 |     -1 |
+                                                        |  66.67 |  33.33 |
+                                     -------------------+--------+--------+
+                                     ROBBERY            |      2 |      4 |      6
+                                                        |      3 |      3 |
+                                                        |     -1 |      1 |
+                                                        |  33.33 |  66.67 |
+                                     -------------------+--------+--------+
+                                     BATTERY            |      1 |      4 |      5
+                                                        |    2.5 |    2.5 |
+                                                        |   -1.5 |    1.5 |
+                                                        |  20.00 |  80.00 |
+                                     -------------------+--------+--------+
+                                     THEFT              |      2 |      1 |      3
+                                                        |    1.5 |    1.5 |
+                                                        |    0.5 |   -0.5 |
+                                                        |  66.67 |  33.33 |
+                                     -------------------+--------+--------+
+                                     DECEPTIVE PRACTICE |      1 |      0 |      1
+                                                        |    0.5 |    0.5 |
+                                                        |    0.5 |   -0.5 |
+                                                        | 100.00 |   0.00 |
+                                     -------------------+--------+--------+
+                                     Total                    17       17       34
+
+                                    Statistics for Table of Primary_Type by Weather
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     6      5.2762    0.5089
+                                 Likelihood Ratio Chi-Square    6      5.8357    0.4418
+                                 Mantel-Haenszel Chi-Square     1      0.0096    0.9218
+                                 Phi Coefficient                       0.3939
+                                 Contingency Coefficient               0.3665
+                                 Cramer's V                            0.3939
+
+                                  WARNING: 100% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 34
+

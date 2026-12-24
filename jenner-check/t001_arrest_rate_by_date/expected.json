@@ -1,0 +1,23 @@
+{
+  "_captured_at": "2026-12-24T15:39:53.946304Z",
+  "_captured_run_id": "r_de2e975e86e44d089a349bd09ddd9a1e",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.CHICAGO_CRIMES has 100 observations and 11 variables.",
+    "NOTE: The data set WORK.CHICAGO_CRIMES_MERGE has 120 observations and 9 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "The variable n in the DROP, KEEP, or RENAME list has never been referenced.",
+      "The variable X in the DROP, KEEP, or RENAME list has never been referenced.",
+      "The variable X in the DROP, KEEP, or RENAME list has never been referenced.",
+      "The variable X in the DROP, KEEP, or RENAME list has never been referenced."
+    ]
+  }
+}

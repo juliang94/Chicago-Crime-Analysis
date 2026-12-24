@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_top_crimes_arrest",
+  "source_file": "Project.sas",
+  "source_blob_sha": "63482d62b1bb9e58c797ed8e2dcb81b30daa10be",
+  "source_commit": "7775ae09119e897b25d500e0a250b33c1fba81b9",
+  "notes": "Most-reported crimes, pie chart, arrest contingency tables and bar graphs by crime and weather (Project.sas lines 21-78 and 148-223). The three proc import steps are replaced by small inline datasets in autoexec.sas; the script itself is unchanged."
+}

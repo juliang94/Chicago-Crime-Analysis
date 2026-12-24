@@ -1,0 +1,98 @@
+                                                   The Jenner System             15:39 Thursday, December 24, 2026     1
+
+PROC GPLOT Output
+Data: WORK.CHICAGO_ARREST_RATIO
+
+Variables: Date_n, season, Weather, number_of_crimes, Arrest, number_of_arrests, pct, Arrest_Percentage
+
+    Date_n      season     Weather  number_of_crimes      Arrest  number_of_arrests         pct  Arrest_Percentage
+----------  ----------  ----------  ----------------  ----------  -----------------  ----------  -----------------
+     20456      Winter        cool                 2        TRUE                  1         0.5                 50
+     20463      Winter        cool                 2        TRUE                  1         0.5                 50
+     20470      Winter        cool                 2        TRUE                  2           1                100
+     20477      Winter        cool                 2        TRUE                  1         0.5                 50
+     20547      Spring        warm                 2                              0           0                  0
+     20554      Spring        warm                 2                              0           0                  0
+     20561      Spring        warm                 2        TRUE                  1         0.5                 50
+     20568      Spring        warm                 2        TRUE                  2           1                100
+     20638      Summer        warm                 2                              0           0                  0
+     20645      Summer        warm                 2                              0           0                  0
+     20652      Summer        warm                 2        TRUE                  2           1                100
+     20659      Summer        warm                 2                              0           0                  0
+     20730        Fall        cool                 2        TRUE                  1         0.5                 50
+     20737        Fall        cool                 2                              0           0                  0
+     20744        Fall        cool                 2        TRUE                  1         0.5                 50
+     20751        Fall        cool                 2                              0           0                  0
+     20791      Winter        cool                 2        TRUE                  1         0.5                 50
+     20798      Winter        cool                 2        TRUE                  2           1                100
+     20805      Winter        cool                 2        TRUE                  1         0.5                 50
+     20812      Winter        cool                 2        TRUE                  1         0.5                 50
+     20822      Winter        cool                 2        TRUE                  1         0.5                 50
+     20829      Winter        cool                 2                              0           0                  0
+     20836      Winter        cool                 2                              0           0                  0
+     20843      Winter        cool                 2        TRUE                  1         0.5                 50
+     20912      Spring        warm                 2        TRUE                  2           1                100
+     20919      Spring        warm                 2        TRUE                  1         0.5                 50
+     20926      Spring        warm                 2                              0           0                  0
+     20933      Spring        warm                 2        TRUE                  1         0.5                 50
+     21003      Summer        warm                 2        TRUE                  1         0.5                 50
+     21010      Summer        warm                 2        TRUE                  1         0.5                 50
+     21017      Summer        warm                 2                              0           0                  0
+     21024      Summer        warm                 2                              0           0                  0
+     21095        Fall        cool                 2        TRUE                  1         0.5                 50
+     21102        Fall        cool                 2                              0           0                  0
+     21109        Fall        cool                 2                              0           0                  0
+     21116        Fall        cool                 2                              0           0                  0
+     21156      Winter        cool                 2        TRUE                  1         0.5                 50
+     21163      Winter        cool                 2                              0           0                  0
+     21170      Winter        cool                 2        TRUE                  2           1                100
+     21177      Winter        cool                 2                              0           0                  0
+     21187      Winter        cool                 2                              0           0                  0
+     21194      Winter        cool                 2                              0           0                  0
+     21201      Winter        cool                 2                              0           0                  0
+     21208      Winter        cool                 2                              0           0                  0
+     21277      Spring        warm                 2        TRUE                  2           1                100
+     21284      Spring        warm                 2        TRUE                  2           1                100
+     21291      Spring        warm                 2        TRUE                  1         0.5                 50
+     21298      Spring        warm                 2                              0           0                  0
+     21368      Summer        warm                 2                              0           0                  0
+     21375      Summer        warm                 2        TRUE                  1         0.5                 50
+
+Date_n: N=50, Min=20456, Max=21375, Mean=20914.0600, Sum=1045703
+number_of_crimes: N=50, Min=2, Max=2, Mean=2.0000, Sum=100
+number_of_arrests: N=50, Min=0, Max=2, Mean=0.7000, Sum=35
+pct: N=50, Min=0, Max=1, Mean=0.3500, Sum=17.5
+Arrest_Percentage: N=50, Min=0, Max=100, Mean=35.0000, Sum=1750
+                                                   The Jenner System             15:39 Thursday, December 24, 2026     2
+
+                                                       number_                 number_              Arrest_
+            Obs        Date_n    season    Weather    of_crimes    Arrest    of_arrests    pct    Percentage
+
+             21    01/03/2017    Winter     cool          2         TRUE          1        0.5        50
+             22    01/10/2017    Winter     cool          2                       0        0.0         0
+             23    01/17/2017    Winter     cool          2                       0        0.0         0
+             24    01/24/2017    Winter     cool          2         TRUE          1        0.5        50
+
+                                                   The Jenner System             15:39 Thursday, December 24, 2026     3
+
+PROC GPLOT Output
+Data: WORK.CHICAGO_ARREST_RATIO
+
+Variables: Date_n, season, Weather, number_of_crimes, Arrest, number_of_arrests, pct, Arrest_Percentage
+
+    Date_n      season     Weather  number_of_crimes      Arrest  number_of_arrests         pct  Arrest_Percentage
+----------  ----------  ----------  ----------------  ----------  -----------------  ----------  -----------------
+     20791      Winter        cool                 2        TRUE                  1         0.5                 50
+     20798      Winter        cool                 2        TRUE                  2           1                100
+     20805      Winter        cool                 2        TRUE                  1         0.5                 50
+     20812      Winter        cool                 2        TRUE                  1         0.5                 50
+     20822      Winter        cool                 2        TRUE                  1         0.5                 50
+     20829      Winter        cool                 2                              0           0                  0
+     20836      Winter        cool                 2                              0           0                  0
+     20843      Winter        cool                 2        TRUE                  1         0.5                 50
+
+Date_n: N=8, Min=20791, Max=20843, Mean=20817.0000, Sum=166536
+number_of_crimes: N=8, Min=2, Max=2, Mean=2.0000, Sum=16
+number_of_arrests: N=8, Min=0, Max=2, Mean=0.8750, Sum=7
+pct: N=8, Min=0, Max=1, Mean=0.4375, Sum=3.5
+Arrest_Percentage: N=8, Min=0, Max=100, Mean=43.7500, Sum=350

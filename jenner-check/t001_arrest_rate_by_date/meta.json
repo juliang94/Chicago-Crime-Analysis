@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_arrest_rate_by_date",
+  "source_file": "Project.sas",
+  "source_blob_sha": "63482d62b1bb9e58c797ed8e2dcb81b30daa10be",
+  "source_commit": "7775ae09119e897b25d500e0a250b33c1fba81b9",
+  "notes": "Arrest percentage by date: yearly extracts combined, season/weather derived, arrests vs crimes per day merged (Project.sas lines 21-137). The three proc import steps are replaced by small inline datasets in autoexec.sas; the script itself is unchanged."
+}
