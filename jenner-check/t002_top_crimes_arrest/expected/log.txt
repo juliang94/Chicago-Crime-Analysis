@@ -1,0 +1,332 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* small stand-ins for the three Chicago crime extracts that Project.sas reads with proc import */
+5          data chicago_crime2016;
+6          length Date $10 Time $5 Primary_Type $30 Arrest $5 Domestic $5;
+7          input Date $ Time $ Primary_Type & $30. Arrest $ Domestic $;
+8          datalines;
+49         ;
+50         run;
+
+NOTE: The data set WORK.CHICAGO_CRIME2016 has 40 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51
+52         data chicago_crime2017;
+53         length Date $10 Time $5 Primary_Type $30 Arrest $5 Domestic $5;
+54         input Date $ Time $ Primary_Type & $30. Arrest $ Domestic $;
+55         datalines;
+96         ;
+97         run;
+
+NOTE: The data set WORK.CHICAGO_CRIME2017 has 40 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+98
+99         data chicago_crime2018;
+100        length Date $10 Time $5 Primary_Type $30 Arrest $5 Domestic $5;
+101        input Date $ Time $ Primary_Type & $30. Arrest $ Domestic $;
+102        datalines;
+143        ;
+144        run;
+
+NOTE: The data set WORK.CHICAGO_CRIME2018 has 40 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+145        /*add date and time formats for each uploaded datasets*/
+146        data chicago2016_time;
+147        set chicago_crime2016;
+148        Date_n = input(Date, MMDDYY10.);
+149        Time_n = input(Time, time.);
+150        Month = input(Date, MMDDYY10.);
+151        drop n;
+152        format Date_n mmddyy10.;
+153        format time_n HHMM.;
+154        format Month MONYY.;
+155        Population = 2720275;
+156
+157        data chicago2017_time;
+WARNING: The variable n in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 40 observations read from the data set WORK.CHICAGO_CRIME2016.
+NOTE: The data set WORK.CHICAGO2016_TIME has 40 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+158        set chicago_crime2017;
+159        Date_n = input(Date, MMDDYY10.);
+160        Time_n = input(Time, time.);
+161        Month = input(Date, MMDDYY10.);
+162        format Date_n mmddyy10.;
+163        format time_n HHMM.;
+164        format Month MONYY.;
+165        Population = 2716450; /*census bureau*/
+166        drop X;
+167
+168        data chicago2018_time;
+WARNING: The variable X in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 40 observations read from the data set WORK.CHICAGO_CRIME2017.
+NOTE: The data set WORK.CHICAGO2017_TIME has 40 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+169        set chicago_crime2018;
+170        Date_n = input(Date, MMDDYY10.);
+171        Time_n = input(Time, time.);
+172        Month = input(Date, MMDDYY10.);
+173        format Date_n mmddyy10.;
+174        format time_n HHMM.;
+175        format Month MONYY.;
+176        Population = 2687700;
+177        drop X;
+178        run;
+WARNING: The variable X in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 40 observations read from the data set WORK.CHICAGO_CRIME2018.
+NOTE: The data set WORK.CHICAGO2018_TIME has 40 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+179
+180        /*Combine datasets by date*/
+181        proc sort data = chicago2016_time;
+182        by Date_n;
+183        proc sort data = chicago2017_time;
+NOTE: There were 40 observations read from the data set WORK.CHICAGO2016_TIME.
+NOTE: The data set WORK.CHICAGO2016_TIME has 40 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+184        by Date_n;
+185        proc sort data = chicago2018_time;
+NOTE: There were 40 observations read from the data set WORK.CHICAGO2017_TIME.
+NOTE: The data set WORK.CHICAGO2017_TIME has 40 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+186        by Date_n;
+187        data chicago_crimes_merge;
+NOTE: There were 40 observations read from the data set WORK.CHICAGO2018_TIME.
+NOTE: The data set WORK.CHICAGO2018_TIME has 40 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+188        merge chicago2016_time chicago2017_time chicago2018_time;
+189        by Date_n;
+190        run;
+
+NOTE: There were 40 observations read from the data set WORK.CHICAGO2016_TIME.
+NOTE: There were 40 observations read from the data set WORK.CHICAGO2017_TIME.
+NOTE: There were 40 observations read from the data set WORK.CHICAGO2018_TIME.
+NOTE: The data set WORK.CHICAGO_CRIMES_MERGE has 120 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+191
+192        /*Add Seasons and weather type*/
+193        data chicago_crimes;
+194        set chicago_crimes_merge;
+195        drop X;
+196        if month(Date_n) >= 3 and month(Date_n) <= 5 then season = 'Spring';
+197        else if month(Date_n) >= 6 and month(Date_n) <= 8 then season = 'Summer';
+198        else if month(Date_n) >= 9 and month(Date_n) <= 11 then season = 'Fall';
+199        else season = 'Winter';
+200        if season = 'Spring' or season = 'Summer' then Weather = 'warm';
+201        else Weather = 'cool'; /*winter and fall are chillier*/
+202        run;
+WARNING: The variable X in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 100 observations read from the data set WORK.CHICAGO_CRIMES_MERGE.
+NOTE: The data set WORK.CHICAGO_CRIMES has 100 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+203
+204        /*the most common crimes*/
+205        proc freq data = chicago_crimes order=freq noprint;
+206        tables Primary_type / nocum
+207        out = freq_type;
+208        run;
+NOTE: There were 100 observations read from the data set WORK.CHICAGO_CRIMES.
+NOTE: The data set WORK.FREQ_TYPE has 10 observations and 3 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+209
+210        /*delete other offense since it is too broad and it has too many descriptions*/
+211        data top_crimes;
+212        set freq_type;
+213        if Primary_Type = 'OTHER OFFENSE' then delete;
+214        proc print;
+
+NOTE: There were 10 observations read from the data set WORK.FREQ_TYPE.
+NOTE: The data set WORK.TOP_CRIMES has 9 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+215        run;
+
+NOTE: There were 9 observations read from the data set WORK.TOP_CRIMES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+216
+217
+218        /*pie chart for crimes*/
+219        proc gchart data = top_crimes;
+220        title 'The Most Reported Crimes in Chicago 2016-2018';
+221        pie primary_type/ sumvar= count percent= inside slice= arrow;
+222        run;
+223
+224        /*narrow the main dataset to the crimes from the pie chart*/
+225        data chicago_most_frequent;
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+226        set chicago_crimes;
+227        where Primary_Type = 'THEFT'| Primary_Type = 'BATTERY' |Primary_Type = 'CRIMINAL DAMAGE' |
+228        Primary_Type = 'MOTOR VEHICLE THEFT' |Primary_Type = 'ASSAULT' | Primary_Type = 'DECEPTIVE PRACTICE' |
+229        Primary_Type = 'ROBBERY' |Primary_Type = 'NARCOTICS'|Primary_Type = 'BURGLARY';
+230        run;
+
+NOTE: There were 89 observations read from the data set WORK.CHICAGO_CRIMES.
+      WHERE Primary_Type in ('THEFT', 'BATTERY', 'CRIMINAL DAMAGE', 'MOTOR VEHICLE THEFT', 'ASSAULT', 
+      'DECEPTIVE PRACTICE', 'ROBBERY', 'NARCOTICS', 'BURGLARY');
+NOTE: The data set WORK.CHICAGO_MOST_FREQUENT has 89 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+231
+232
+233        /*Contingency table for the most common arrest crimes and arrest*/
+234        proc freq data = chicago_most_frequent order= freq;
+235        title 'The Most Reported Crimes in Chicago by Arrest';
+236        tables Primary_type*arrest / nocum chisq expected deviation nopercent out = arrest_freq outpct plots=mosaicplot;
+237        run;
+NOTE: There were 89 observations read from the data set WORK.CHICAGO_MOST_FREQUENT.
+NOTE: The data set WORK.ARREST_FREQ has 16 observations and 6 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+238
+239        /* bar graph on arrest status by crime*/
+240        proc sgplot data = arrest_freq;
+241        title 'Bar Graph on Arrest Percentages in Primary Types';
+242        vbar Primary_type / response=pct_row datalabel;
+243        where arrest = 'TRUE';
+244        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+245
+246
+247
+248        /* Contingency tables for the most common arrest crimes and arrest status separated by weather*/
+249        proc sort data = chicago_most_frequent;
+250        by weather;
+251        proc freq data = chicago_most_frequent order= freq;
+NOTE: There were 89 observations read from the data set WORK.CHICAGO_MOST_FREQUENT.
+NOTE: The data set WORK.CHICAGO_MOST_FREQUENT has 89 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+252        title 'The Most Reported Crimes in Chicago by Arrest';
+253        tables Primary_type*arrest / nocum chisq expected deviation nocol out = arrest_freq2 outpct;
+254        by weather;
+255        run;
+NOTE: There were 89 observations read from the data set WORK.CHICAGO_MOST_FREQUENT.
+NOTE: The data set WORK.ARREST_FREQ2 has 31 observations and 7 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+256
+257
+258        /* bar graph on arrest percentages by primary type grouped by weather (from the tables above) */
+259        proc sgplot data = arrest_freq2;
+260        title 'Bar Graph on Arrest Percentages in Primary Types by Weather';
+261        vbar Primary_type / response=pct_row group= weather groupdisplay=cluster datalabel;
+262        where arrest = 'TRUE';
+263        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.10 seconds
+      
+
+264
+265
+266
+267        /*contingency table on primary types of crime and weather when arrests have been made*/
+268        proc freq data = chicago_most_frequent order= freq;
+269        title 'The Most Reported Crimes in Chicago by temperature';
+270        tables Primary_type*weather / chisq expected deviation nopercent nocol out = temp_freq outpct;
+271        where arrest = 'TRUE';
+272        run;
+NOTE: There were 34 observations read from the data set WORK.CHICAGO_MOST_FREQUENT.
+      WHERE arrest='TRUE';
+NOTE: The data set WORK.TEMP_FREQ has 13 observations and 6 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+273
+274
+275        /*bar graph on arrest percentage by crime by weather*/
+276        proc sgplot data = temp_freq;
+277        title 'Bar Graph on Arrest Percentages by Weather';
+278        vbar Primary_type / group = weather groupdisplay=cluster response= pct_row;
+279        run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
